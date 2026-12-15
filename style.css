@@ -66,6 +66,7 @@ footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; padding-top:
 
 /* CV page */
 .cv-head h1 { margin-top: 32px; }
+.cv-head .role { font-size: 0.5em; font-weight: 400; color: var(--muted); margin-left: 10px; }
 .cv-head .contact { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--muted); }
 .printbtn { float: right; margin-top: 36px; font: inherit; font-size: 0.9rem; padding: 4px 14px; border: 1px solid var(--line); border-radius: 14px; background: none; color: var(--link); cursor: pointer; }
 .cv .item { padding: 8px 0; border: none; }
@@ -75,13 +76,14 @@ footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; padding-top:
   :root { --bg: #fff; --fg: #000; --muted: #444; --line: #bbb; --link: #000; --tag: #eee; }
   /* margin 0 removes the browser's header and footer (title, date, URL); padding gives the real margins */
   @page { size: A4; margin: 0; }
-  body { font-size: 9.5pt; line-height: 1.3; padding: 9mm 11mm; }
+  body { font-size: 9.5pt; line-height: 1.27; padding: 8mm 11mm; }
   nav, footer, .printbtn, .btns, .cv .tag, .flag, .item .thumb { display: none !important; }
   main { max-width: none; padding: 0; }
   p { margin: 2px 0; }
   h2 { font-size: 11pt; margin: 7px 0 3px; padding-bottom: 1px; break-after: avoid; }
   .cv-head h1 { font-size: 17pt; margin: 0 0 1px; }
-  .cv-head .contact { gap: 0 12px; }
+  .cv-head .contact { gap: 0 14px; flex-wrap: nowrap; white-space: nowrap; font-size: 9pt; }
+  .cv-head .role { font-size: 10pt; }
   .entry { gap: 12px; padding: 2px 0; break-inside: avoid; }
   .entry .when { width: 62px; }
   .entry .what .title, .entry .what .place { display: inline; }
@@ -92,5 +94,7 @@ footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; padding-top:
   .cv .item .meta { display: inline; }
   .cv .item .meta + .meta::before { content: " · "; }
   .cv .item .title { display: block; }
+  .cv .item { display: block; padding: 0 0 3px; }
+  .cv .item p, .cv .item .btns { margin: 0; }
   .stars { font-size: 8.5pt; }
 }
