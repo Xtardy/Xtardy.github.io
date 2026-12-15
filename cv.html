@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV | Xavier Tardy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="inner">
+  <a class="name" href="index.html">Xavier Tardy</a>
+  <a href="index.html">Home</a>
+  <a href="research.html">Research</a>
+  <a href="projects.html">Projects</a>
+  <a href="experience.html">Experience</a>
+  <a class="here" href="cv.html">CV</a>
+</div></nav>
+
+<main class="cv">
+<!-- This page is built from the other pages: edit them, never this one.
+     "Save as PDF" prints it (choose "Save as PDF" in the print dialog). -->
+<button class="printbtn" onclick="window.print()">Save as PDF</button>
+<div class="cv-head">
+  <h1>Xavier Tardy</h1>
+  <div class="contact">
+    <span>PhD candidate in Machine Learning</span>
+    <span>Grenoble, France</span>
+    <a href="mailto:xaviertardypro@gmail.com">xaviertardypro@gmail.com</a>
+    <a href="https://github.com/Xtardy">github.com/Xtardy</a>
+    <a href="https://xtardy.github.io">xtardy.github.io</a>
+  </div>
+</div>
+<div id="cv-body"><p class="sub">Loading…</p></div>
+</main>
+
+<footer>Generated from this website.</footer>
+<script>
+(async () => {
+  const body = document.getElementById('cv-body');
+  const get = async (url) => new DOMParser().parseFromString(await (await fetch(url)).text(), 'text/html');
+  try {
+    const [home, exp, res, proj] = await Promise.all(
+      ['index.html', 'experience.html', 'research.html', 'projects.html'].map(get));
+    body.innerHTML = '';
+    const summary = document.createElement('div');
+    summary.innerHTML = '<h2>Summary</h2>';
+    summary.appendChild(home.querySelector('.intro p:not(.sub)').cloneNode(true));
+    body.appendChild(summary);
+    for (const [doc, cls] of [[exp, 'from-experience'], [res, 'from-research'], [proj, 'from-projects']]) {
+      const part = document.createElement('div');
+      part.className = cls;
+      part.innerHTML = doc.querySelector('main').innerHTML;
+      if (cls === 'from-projects') part.querySelector('h2').textContent = 'Projects';
+      body.appendChild(part);
+    }
+    const s = document.createElement('script'); s.src = 'site.js'; document.body.appendChild(s);
+  } catch (e) {
+    body.innerHTML = '<p>Could not build the CV here (open the site through a web server, not as a file).</p>';
+  }
+})();
+</script>
+</body>
+</html>
